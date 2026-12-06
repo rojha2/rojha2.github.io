@@ -1,24 +1,31 @@
-/* Rojina Ojha — Linear design system (dark-only).
-   Tokens from awesome-design-md / design-md / linear.app / DESIGN.md.
-   Canvas #010102, surface ladder, single lavender accent #5e6ad2.
-   No light mode, no drop shadows, no third-party fonts. */
+/* Rojina Ojha — Claude warm editorial design system.
+   Tokens from awesome-design-md / design-md / claude / DESIGN.md.
+   Warm cream canvas #faf9f5, serif display (Cormorant Garamond),
+   single coral accent #cc785c, dark footer #181715.
+   Single warm-light theme; no dark-mode toggle. */
 
 :root {
-  color-scheme: dark;
-  --canvas: #010102;
-  --surface-1: #0f1011;
-  --surface-2: #141516;
-  --surface-3: #18191a;
-  --hairline: #23252a;
-  --hairline-strong: #34343a;
-  --accent: #5e6ad2;
-  --accent-hover: #828fff;
-  --accent-focus: #5e69d1;
-  --ink: #f7f8f8;
-  --ink-muted: #d0d6e0;
-  --ink-subtle: #8a8f98;
-  --ink-tertiary: #62666d;
-  --sans: "SF Pro Display", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --surface-dark-elevated: #252320;
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --ink: #141413;
+  --body: #3d3d3a;
+  --body-strong: #252523;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+  --serif: "Cormorant Garamond", "Tiempos Headline", Garamond, "Times New Roman", serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -29,19 +36,19 @@
 body {
   margin: 0;
   background: var(--canvas);
-  color: var(--ink);
-  font: 16px/1.5 var(--sans);
-  letter-spacing: -0.05px;
+  color: var(--body);
+  font: 16px/1.55 var(--sans);
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent-hover);
+  color: var(--primary);
   text-underline-offset: 0.2em;
 }
 
 a:hover {
+  color: var(--primary-active);
   text-decoration-thickness: 2px;
 }
 
@@ -52,13 +59,13 @@ button {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid rgb(94 105 209 / 0.6);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--primary);
   color: #fff;
 }
 
@@ -70,26 +77,33 @@ p + p {
   margin-top: 1em;
 }
 
+/* Serif display, weight 500 (Cormorant substitute), never bold. */
 h1 {
-  font-size: clamp(2.5rem, 6vw, 3.5rem);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -1.8px;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  color: var(--ink);
 }
 
 h2 {
-  font-size: clamp(1.9rem, 4vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.15;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.1;
   letter-spacing: -1px;
+  color: var(--ink);
   margin-bottom: 1rem;
 }
 
 h3 {
-  font-size: 1.375rem;
+  font-family: var(--serif);
+  font-size: 1.75rem;
   font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.4px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: var(--ink);
   margin-bottom: 0.5rem;
 }
 
@@ -113,7 +127,7 @@ img {
   left: 1rem;
   top: -8rem;
   padding: 0.6rem 1rem;
-  background: var(--surface-1);
+  background: var(--surface-card);
   color: var(--ink);
   border: 1px solid var(--hairline);
   border-radius: 8px;
@@ -124,7 +138,7 @@ img {
   top: 1rem;
 }
 
-/* ---- Top nav: 56px, sticky, hairline bottom ---- */
+/* ---- Top nav: 64px, cream, sticky, hairline bottom ---- */
 .site-header {
   position: sticky;
   top: 0;
@@ -137,7 +151,7 @@ img {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  min-height: 56px;
+  min-height: 64px;
 }
 
 .wordmark {
@@ -145,9 +159,8 @@ img {
   align-items: center;
   gap: 0.6rem;
   font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.2px;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
@@ -159,7 +172,7 @@ img {
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  background: var(--accent);
+  background: var(--primary);
 }
 
 .wordmark span {
@@ -169,7 +182,7 @@ img {
   line-height: 1.4;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-subtle);
+  color: var(--muted);
   margin-top: 2px;
 }
 
@@ -185,7 +198,7 @@ nav ul {
 nav a {
   display: block;
   padding: 0.65rem 0;
-  color: var(--ink-subtle);
+  color: var(--muted);
   font-size: 0.875rem;
   font-weight: 500;
   text-decoration: none;
@@ -193,12 +206,12 @@ nav a {
 }
 
 nav a:hover {
-  color: var(--ink-muted);
+  color: var(--ink);
 }
 
 nav a[aria-current="page"] {
   color: var(--ink);
-  border-color: var(--accent);
+  border-color: var(--primary);
 }
 
 .controls {
@@ -208,7 +221,7 @@ nav a[aria-current="page"] {
 
 #menu-toggle {
   border: 1px solid var(--hairline);
-  background: var(--surface-1);
+  background: var(--canvas);
   color: var(--ink);
   border-radius: 8px;
   min-height: 40px;
@@ -217,7 +230,7 @@ nav a[aria-current="page"] {
   font-weight: 500;
 }
 
-/* ---- Hero ---- */
+/* ---- Hero: 96px band, 6/6-ish split ---- */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
@@ -227,12 +240,12 @@ nav a[aria-current="page"] {
 }
 
 .eyebrow {
-  font-size: 0.8125rem;
-  line-height: 1.3;
-  letter-spacing: 0.4px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   font-weight: 500;
-  color: var(--ink-subtle);
+  color: var(--muted);
   margin-bottom: 1rem;
 }
 
@@ -242,19 +255,19 @@ nav a[aria-current="page"] {
 
 .hero-subtitle {
   display: block;
+  font-family: var(--sans);
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.4;
-  letter-spacing: -0.2px;
-  color: var(--ink-muted);
+  letter-spacing: 0;
+  color: var(--body-strong);
   margin-top: 0.75rem;
 }
 
 .lead {
   font-size: 1.125rem;
   line-height: 1.5;
-  letter-spacing: -0.1px;
-  color: var(--ink-muted);
+  color: var(--body-strong);
   margin-bottom: 1rem;
 }
 
@@ -266,7 +279,7 @@ nav a[aria-current="page"] {
   justify-self: end;
   width: 100%;
   max-width: 280px;
-  background: var(--surface-1);
+  background: var(--surface-soft);
   border: 1px solid var(--hairline);
   border-radius: 16px;
   padding: 24px;
@@ -282,8 +295,8 @@ nav a[aria-current="page"] {
 
 .portrait figcaption {
   text-align: center;
-  font-size: 0.75rem;
-  color: var(--ink-subtle);
+  font-size: 0.8125rem;
+  color: var(--muted);
   margin-top: 1rem;
 }
 
@@ -301,33 +314,35 @@ nav a[aria-current="page"] {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--accent);
+  background: var(--primary);
   color: #fff;
-  border: 1px solid var(--accent);
-  padding: 8px 14px;
+  border: 1px solid var(--primary);
+  padding: 12px 20px;
   min-height: 40px;
   border-radius: 8px;
   font-size: 0.875rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1;
   text-decoration: none;
 }
 
 .button:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+  color: #fff;
   text-decoration: none;
 }
 
 .button.secondary {
-  background: var(--surface-1);
+  background: var(--canvas);
   color: var(--ink);
   border-color: var(--hairline);
 }
 
 .button.secondary:hover {
-  background: var(--surface-2);
-  border-color: var(--hairline-strong);
+  background: var(--surface-soft);
+  border-color: var(--hairline);
+  color: var(--ink);
 }
 
 .text-links {
@@ -370,17 +385,17 @@ nav a[aria-current="page"] {
 .entry-meta,
 .authors,
 .note {
-  color: var(--ink-muted);
+  color: var(--muted);
 }
 
 .section-intro {
   font-size: 1.125rem;
   line-height: 1.5;
-  letter-spacing: -0.1px;
+  color: var(--body-strong);
   margin-bottom: 1.5rem;
 }
 
-/* ---- Cards: surface-1, 1px hairline, 12px radius, 24px padding ---- */
+/* ---- Feature cards: surface-card, 12px radius, 32px padding ---- */
 .topics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -388,30 +403,33 @@ nav a[aria-current="page"] {
 }
 
 .topic {
-  background: var(--surface-1);
-  border: 1px solid var(--hairline);
+  background: var(--surface-card);
   border-radius: 12px;
-  padding: 24px;
-}
-
-.topic:hover {
-  background: var(--surface-2);
-  border-color: var(--hairline-strong);
+  padding: 32px;
 }
 
 .topic-number {
   display: block;
   font-family: var(--mono);
   font-size: 0.8125rem;
-  color: var(--ink-subtle);
+  color: var(--muted);
   margin-bottom: 0.75rem;
+}
+
+.topic h3 {
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
 .topic p,
 .publication p,
 .entry p {
-  font-size: 0.95rem;
-  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--body);
 }
 
 .more {
@@ -442,7 +460,7 @@ nav a[aria-current="page"] {
 .entry-meta {
   font-family: var(--mono);
   font-size: 0.8125rem;
-  color: var(--ink-subtle);
+  color: var(--muted);
   padding-top: 0.2rem;
 }
 
@@ -450,18 +468,13 @@ nav a[aria-current="page"] {
   max-width: 76ch;
 }
 
-/* ---- Publications as cards ---- */
+/* ---- Publications: cream cards with hairline border ---- */
 .publication {
-  background: var(--surface-1);
+  background: var(--canvas);
   border: 1px solid var(--hairline);
   border-radius: 12px;
-  padding: 24px;
+  padding: 32px;
   margin-bottom: 16px;
-}
-
-.publication:hover {
-  background: var(--surface-2);
-  border-color: var(--hairline-strong);
 }
 
 .publication .eyebrow {
@@ -479,6 +492,7 @@ nav a[aria-current="page"] {
 }
 
 .publication h3 a:hover {
+  color: var(--primary);
   text-decoration: underline;
 }
 
@@ -518,17 +532,16 @@ nav a[aria-current="page"] {
 }
 
 .contact-feature {
-  background: var(--surface-1);
-  border: 1px solid var(--hairline);
+  background: var(--surface-card);
   border-radius: 12px;
-  padding: 24px;
+  padding: 32px;
 }
 
 .contact-feature h2 {
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.3px;
   overflow-wrap: anywhere;
 }
 
@@ -536,12 +549,12 @@ nav a[aria-current="page"] {
   margin-top: 1.25rem;
 }
 
-/* ---- Footer ---- */
+/* ---- Footer: dark band, cream-soft text ---- */
 .site-footer {
-  border-top: 1px solid var(--hairline);
-  padding: 64px 0;
-  color: var(--ink-subtle);
+  background: var(--surface-dark);
+  color: var(--on-dark-soft);
   font-size: 0.875rem;
+  padding: 64px 0;
 }
 
 .footer-inner {
@@ -552,7 +565,11 @@ nav a[aria-current="page"] {
 }
 
 .footer-inner strong {
-  color: var(--ink);
+  color: var(--on-dark);
+}
+
+.footer-inner p {
+  color: var(--on-dark-soft);
 }
 
 .footer-links {
@@ -563,18 +580,18 @@ nav a[aria-current="page"] {
 }
 
 .footer-links a {
-  color: var(--ink-subtle);
+  color: var(--on-dark-soft);
 }
 
 .footer-links a:hover {
-  color: var(--ink);
+  color: var(--on-dark);
 }
 
 .footer-links span {
-  color: var(--ink-subtle);
+  color: var(--on-dark-soft);
 }
 
-/* ---- Breakpoints: Linear 1024px (3-up -> 2-up), 768px (hamburger, 1-up) ---- */
+/* ---- Breakpoints: 1024px (3-up -> 2-up), 768px (hamburger, 1-up) ---- */
 @media (max-width: 1024px) {
   .topics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -599,7 +616,7 @@ nav a[aria-current="page"] {
   }
 
   .header-inner {
-    min-height: 56px;
+    min-height: 64px;
     flex-wrap: wrap;
   }
 
@@ -618,7 +635,7 @@ nav a[aria-current="page"] {
   #navigation {
     order: 3;
     flex-basis: 100%;
-    background: var(--surface-1);
+    background: var(--surface-card);
     border: 1px solid var(--hairline);
     border-radius: 12px;
     padding: 8px 16px;
@@ -632,6 +649,7 @@ nav a[aria-current="page"] {
   }
 
   nav a {
+    color: var(--body);
     padding: 0.75rem 0;
     min-height: 44px;
     border-bottom: 1px solid var(--hairline);
@@ -652,7 +670,7 @@ nav a[aria-current="page"] {
   }
 
   .hero h1 {
-    font-size: 2.5rem;
+    font-size: 2rem;
     letter-spacing: -1px;
   }
 
@@ -694,7 +712,7 @@ nav a[aria-current="page"] {
 
 @media (max-width: 480px) {
   .hero h1 {
-    font-size: 2.25rem;
+    font-size: 2rem;
   }
 
   h2 {
@@ -718,7 +736,7 @@ nav a[aria-current="page"] {
   .publication,
   .topic,
   .contact-feature {
-    padding: 20px;
+    padding: 24px;
   }
 }
 
